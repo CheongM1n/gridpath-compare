@@ -1,0 +1,6 @@
+python: 3.14.6
+implementation: CPython
+platform: macOS-15.7.7-arm64-arm-64bit-Mach-O
+machine: arm64
+processor: arm
+cpu_count: 10

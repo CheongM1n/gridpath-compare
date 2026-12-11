@@ -8,6 +8,7 @@
 - 보고서: [`report/REPORT.md`](report/REPORT.md) (제출본은 `report/REPORT.pdf`)
 - 결과 원자료: [`results/`](results/) (CSV, 측정 환경)
 - 그래프: [`report/figures/`](report/figures/)
+- 다른 환경(macOS, Apple Silicon)에서 다시 잰 결과: [`results/macos-arm64/`](results/macos-arm64/)
 
 ## 준비물
 
@@ -27,6 +28,7 @@ make bench    # 보고서에 쓴 전체 실험 (약 6분) -> results/*.csv
 make plot     # 그래프 -> report/figures/*.png, 요약 -> results/summary.json
 make all      # test + bench + plot
 python3 bench/tiebreak.py   # 보조 실험: A* 동점 처리 효과
+python3 tools/compare_env.py results results/macos-arm64   # 두 환경 결과 대조
 ```
 
 `make` 가 없으면 같은 명령을 직접 친다.
@@ -65,6 +67,7 @@ bench/
   run.py         측정 하네스 (실험 1~5)
 tools/
   plot.py        그래프와 요약 표
+  compare_env.py 두 측정 환경의 결과 대조
 results/         측정 결과 CSV, environment.txt
 report/          보고서 (REPORT.md, REPORT.pdf), figures/
 ```
